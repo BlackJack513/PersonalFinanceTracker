@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#d9edff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="轻记">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <title>轻记 · 随手记账</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main id="app">
+    <header class="sky">
+      <div class="bar">
+        <h1><img src="./icon.svg" width="32" height="32" alt="">轻记</h1>
+        <button class="glass" id="ledger"><i data-icon="book"></i>账单</button>
+        <button class="glass round" aria-label="设置" id="settings"><i data-icon="gear"></i></button>
+      </div>
+      <div class="summary">
+        <div class="today">今日支出<button id="eye" aria-label="隐藏统计金额"><i data-icon="eye"></i></button></div>
+        <button class="total" id="total" aria-label="查看今日账单"></button>
+        <button class="month" id="monthTotal"></button>
+      </div>
+    </header>
+    <section class="entry" aria-label="快速记账">
+      <div class="entry-bar">
+        <div class="switch" aria-label="收支类型" role="group">
+          <button data-type="out" aria-pressed="true">支出</button>
+          <button data-type="in" aria-pressed="false">收入</button>
+        </div>
+        <button class="secondary" id="date"><i data-icon="calendar"></i><span>今天</span><i data-icon="down"></i></button>
+      </div>
+      <div class="amount-line">
+        <output id="amount" aria-label="输入金额"></output>
+        <button class="secondary" id="note"><i data-icon="pen"></i><span>备注</span></button>
+      </div>
+      <div id="categories" role="group" aria-label="分类"></div>
+      <div id="keys" aria-label="数字键盘"></div>
+      <button id="save" class="primary"><i data-icon="check"></i>记一笔</button>
+    </section>
+    <noscript>请启用 JavaScript 后使用轻记。</noscript>
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <input hidden id="file" type="file" accept=".json,application/json">
+  </main>
+</body>
+</html>

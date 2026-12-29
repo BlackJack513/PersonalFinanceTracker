@@ -1,0 +1,11 @@
+{
+  "name": "qingji",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "devDependencies": { "playwright-core": "1.56.1" }
+}
